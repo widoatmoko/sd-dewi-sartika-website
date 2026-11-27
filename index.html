@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+<title>SD Inklusi Dewi Sartika Bandung</title>
+<meta name="description" content="SD Inklusi Dewi Sartika Bandung — Langkah kecil. Cerita besar." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--p50:#F0F8FF;--p100:#E0F1FE;--p200:#BAE2FD;--p500:#0077CC;--p700:#004D87;--s50:#FFFBEB;--s500:#FFC72C;--acc:#E53935;--accd:#991B1B;--surface:#F8FAFC;--border:#E2E8F0;--body:#334155;--ink:#0F172A;--fh:'Montserrat','Segoe UI',sans-serif;--fb:'Inter',system-ui,sans-serif;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--fb);color:var(--body);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:var(--p500)}
+:focus-visible{outline:3px solid var(--s500);outline-offset:3px;border-radius:8px}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--fh);color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+h1{font-weight:800;font-size:clamp(2.4rem,7vw,4.6rem)}
+h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,2.8rem)}
+h3{font-weight:700;font-size:1.15rem}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-weight:700;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;background:var(--s50);color:var(--ink);border:1.5px solid var(--s500);padding:6px 14px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:none;cursor:pointer;font-family:var(--fb);font-weight:600;font-size:1rem;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--p500);color:#fff;box-shadow:0 8px 20px -6px rgba(0,119,204,.55)}
+.btn-primary:hover{background:var(--p700)}
+.btn-gold{background:var(--s500);color:var(--ink);box-shadow:0 8px 20px -6px rgba(255,199,44,.6)}
+
+/* Decorative background circles: moved by scroll (JS sets --sy) */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;opacity:.16;filter:blur(2px);will-change:transform}
+.orb-r{width:340px;height:340px;background:var(--acc);top:8%;left:-120px;transform:translate3d(0,calc(var(--sy,0) * -0.25px),0)}
+.orb-y{width:300px;height:300px;background:var(--s500);top:38%;right:-110px;transform:translate3d(0,calc(var(--sy,0) * 0.18px),0)}
+.orb-b{width:380px;height:380px;background:var(--p500);top:72%;left:30%;transform:translate3d(0,calc(var(--sy,0) * -0.12px),0)}
+main,footer,.nav{position:relative;z-index:1}
+
+/* Navbar */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+.nav.scrolled{box-shadow:0 8px 24px -12px rgba(15,23,42,.25)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand-text{font-family:var(--fh);font-weight:800;font-size:.95rem;line-height:1.15}
+.brand-text small{display:block;font-weight:600;font-size:.7rem;color:var(--p500);letter-spacing:.06em}
+.nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+.nav-item{position:relative}
+.nav-links > li > a,.nav-trigger{color:var(--body);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:999px;background:none;border:none;cursor:pointer;font-family:var(--fb);display:inline-flex;align-items:center;gap:6px;min-height:44px;transition:background .2s ease,color .2s ease}
+.nav-links > li > a:hover,.nav-trigger:hover,.nav-trigger[aria-expanded="true"]{background:var(--p50);color:var(--p500)}
+.nav-trigger::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.nav-trigger[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
+.sub{position:absolute;top:calc(100% + 6px);left:0;min-width:230px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 22px 40px -18px rgba(15,23,42,.35);padding:8px;list-style:none;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60}
+.nav-item.open > .sub{opacity:1;transform:none;pointer-events:auto}
+.nav-item.open > .sub.nested{opacity:1;transform:none;pointer-events:auto}
+.sub a{display:flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:12px;color:var(--body);text-decoration:none;font-weight:600;font-size:.95rem}
+.sub a:hover{background:var(--p50);color:var(--p500)}
+.sub.nested{top:0;left:calc(100% + 21px);min-width:220px;max-height:70vh;overflow:auto}
+.sub-wrap{position:relative}
+.nav-cta{background:var(--accd) !important;color:#fff !important}
+.nav-cta:hover{background:#7F1D1D !important}.nav-item.has-chev{display:flex;align-items:center}.nav-item.has-chev > a{border-radius:999px 0 0 999px;padding-right:10px}.nav-chev{border-radius:0 999px 999px 0;padding:10px 14px 10px 6px;margin:0}.nav-item.has-chev:hover > a,.nav-item.has-chev:hover > .nav-chev,.nav-item.has-chev.open > a,.nav-item.has-chev.open > .nav-chev{background:var(--p50);color:var(--p500)}.nav-item.has-chev > a.nav-cta,.nav-chev.nav-cta{background:var(--accd) !important;color:#fff !important}.nav-item.has-chev:hover > a.nav-cta,.nav-item.has-chev:hover > .nav-chev.nav-cta{background:#7F1D1D !important}.nav-chev.nav-cta{border-left:1px solid rgba(255,255,255,.35)}.sub.right{left:auto;right:0}
+.menu-btn{display:none;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--p200);background:#fff;color:var(--p700);cursor:pointer;font-size:1.4rem}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 80px;background:linear-gradient(160deg,rgba(240,248,255,.55) 0%,rgba(255,255,255,0) 62%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero h1{margin:18px 0 16px}
+.hero h1 .accent{color:var(--p500);position:relative;white-space:nowrap}
+.hero h1 .accent::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.32em;background:var(--s500);opacity:.55;border-radius:4px;z-index:-1}
+.lead{font-size:1.14rem;max-width:52ch;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-card{position:relative;background:#fff;border:2px solid var(--p200);border-radius:32px;padding:30px;box-shadow:0 20px 40px -18px rgba(0,119,204,.28);text-align:center;transform:rotate(-1.5deg);transition:transform .4s ease}
+.hero-card:hover{transform:rotate(0deg) scale(1.01)}
+.hero-card img{width:min(250px,72%);height:auto;margin:0 auto}
+.hero-card .tag{font-family:var(--fh);font-weight:800;color:var(--ink);margin-top:12px}
+.hero-card .sticker{position:absolute;top:-14px;right:-10px;background:var(--accd);color:#fff;font-family:var(--fh);font-weight:800;font-size:.8rem;padding:8px 14px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 14px rgba(153,27,27,.35)}
+.stripe{height:8px;margin-top:18px;border-radius:8px;background:linear-gradient(90deg,var(--p500) 33%,var(--s500) 33% 66%,var(--acc) 66%)}
+
+/* Sections */
+section{padding:84px 0;position:relative;scroll-margin-top:96px}
+.alt{background:rgba(248,250,252,.78)}
+.section-head{max-width:720px;margin-bottom:36px}
+.section-head p{margin-top:12px;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* Sejarah timeline */
+.timeline{position:relative;max-width:760px;margin-top:8px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(var(--p500),var(--s500),var(--acc))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px 22px;box-shadow:0 8px 22px -14px rgba(15,23,42,.3);transition:transform .25s ease,box-shadow .25s ease}
+.tl-item:hover{transform:translateX(4px);box-shadow:0 16px 30px -16px rgba(0,119,204,.4)}
+.tl-item::before{content:"";position:absolute;left:-30px;top:26px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--p500)}
+.tl-year{display:inline-block;font-family:var(--fh);font-weight:800;font-size:.85rem;background:var(--p500);color:#fff;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.tl-item h3{margin-bottom:6px}
+.tl-item p{font-size:.98rem}
+
+/* Visi misi */
+.visi-box{position:relative;overflow:hidden;background:var(--s50);border:2px solid var(--s500);border-radius:28px;padding:34px 30px;margin-bottom:26px}
+.visi-box .label{font-family:var(--fh);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#92400E}
+.visi-box p{font-family:var(--fh);font-weight:700;font-size:clamp(1.1rem,2.4vw,1.4rem);color:var(--ink);margin-top:10px;line-height:1.5}
+.misi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;list-style:none}
+.misi-item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;transition:transform .25s ease,border-color .25s ease}
+.misi-item:hover{transform:translateY(-3px);border-color:var(--p200)}
+.misi-num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--p500);color:#fff;font-family:var(--fh);font-weight:800;display:grid;place-items:center;transform:rotate(-6deg)}
+.misi-item:nth-child(even) .misi-num{background:var(--accd);transform:rotate(6deg)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;box-shadow:0 10px 26px -16px rgba(0,119,204,.25);transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 36px -18px rgba(0,119,204,.38)}
+.icon-badge-link{cursor:pointer}
+.icon-badge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--p100);margin-bottom:16px;transition:transform .3s ease}
+.card:hover .icon-badge{transform:rotate(-8deg) scale(1.06)}
+.icon-badge.gold{background:var(--s50)}
+.icon-badge img{width:28px;height:28px}
+.card p{margin-top:4px}
+
+/* Kurikulum interactive chips */
+.kur-group{margin-bottom:34px}
+.kur-group h3{font-size:1.2rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--p200);background:#fff;color:var(--p700);font-family:var(--fb);font-weight:600;font-size:.95rem;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.chip:hover,.chip.on{background:var(--p500);color:#fff;border-color:var(--p500);transform:translateY(-2px)}
+.chip.gold{background:var(--s50);border-color:var(--s500);color:var(--ink)}
+.chip.gold:hover,.chip.gold.on{background:var(--s500);color:var(--ink);border-color:var(--s500)}
+.kur-panel{margin:18px 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;background:#fff;border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:0 14px 30px -18px rgba(0,119,204,.35);min-height:220px}
+.kur-panel[hidden]{display:none}
+.kur-photos{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.kur-photos img{width:auto;max-width:min(160px,44%);height:auto;border-radius:16px;border:1px solid var(--border);background:var(--surface);object-fit:cover}
+.kur-photos .nophoto{width:100%;min-height:140px;border-radius:16px;background:var(--p50);border:1.5px dashed var(--p200);display:grid;place-items:center;color:var(--p700);font-weight:600;text-align:center;padding:14px}
+.kur-text h3{margin-bottom:8px}
+.kur-text p{font-size:1rem}
+
+/* Galeri */
+.gallery{position:relative;max-width:980px;margin:0 auto}
+.stage{position:relative;aspect-ratio:16/10;border-radius:32px;overflow:hidden;background:var(--ink);box-shadow:0 24px 44px -20px rgba(15,23,42,.55)}
+.gslide{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.gslide.active{opacity:1;transform:scale(1);pointer-events:auto}
+.gslide video.main{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent}
+.gslide video.bg{position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;filter:blur(28px) saturate(1.25) brightness(.55);z-index:0;pointer-events:none}
+.cap{z-index:2;position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(15,23,42,.78);color:#fff;padding:12px 16px;border-radius:16px;font-weight:600;font-size:.95rem;backdrop-filter:blur(6px)}
+.cap .counter{font-family:var(--fh);font-weight:800;font-size:.8rem;color:var(--s500);white-space:nowrap}
+.progress{position:absolute;left:0;bottom:0;height:5px;background:var(--s500);width:0%;z-index:3}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer;z-index:4;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .2s ease,background .2s ease}
+.nav-btn:hover{transform:translateY(-50%) scale(1.08);background:#fff}
+.nav-btn svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn.prev{left:14px}.nav-btn.next{right:14px}.gallery .nav-btn{opacity:0;pointer-events:none;transition:opacity .25s ease,transform .2s ease,background .2s ease}@media (hover:hover){.gallery:hover .nav-btn,.gallery:focus-within .nav-btn{opacity:1;pointer-events:auto}}@media (hover:none){.gallery .nav-btn{display:none}}.stage{touch-action:pan-y;cursor:grab;user-select:none}.stage.dragging{cursor:grabbing}.stage video{pointer-events:none}
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.icon-btn{min-height:48px;min-width:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--p200);background:#fff;color:var(--p700);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fb);font-size:.95rem;transition:background .2s ease,transform .2s ease}
+.icon-btn:hover{background:var(--p50);transform:translateY(-2px)}
+.icon-btn.on{background:var(--p500);color:#fff;border-color:var(--p500)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dots{position:relative;display:flex;gap:2px;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;min-width:0;max-width:min(100%,880px);padding:2px 8px;scrollbar-width:thin}
+.dots.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent 100%)}
+.dots.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px);mask-image:linear-gradient(90deg,transparent 0,#000 28px)}
+.dots.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.dot{flex:none;width:44px;height:44px;border:none;background:none;cursor:pointer;display:grid;place-items:center}
+.dot span{width:12px;height:12px;border-radius:50%;background:#CBD5E1;transition:transform .25s ease,background .25s ease;display:block}
+.dot.on span{background:var(--p500);transform:scale(1.5)}
+
+/* Kontak */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.info-card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:28px}
+.info-card h3{margin-bottom:10px}
+.info-card p{margin-bottom:6px}
+.contact-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px}
+.social{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border-radius:999px;border:1.5px solid var(--p200);background:#fff;color:var(--p700);text-decoration:none;font-weight:600}
+.social:hover{background:var(--p50)}
+.social svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Kalender */
+.doc-card{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--border);border-radius:24px;padding:24px}
+.doc-card p{font-size:1rem}
+
+footer{background:var(--ink);color:#CBD5E1;padding:44px 0 30px;position:relative;z-index:1}
+footer h3{color:#fff;font-size:1rem;margin-bottom:10px}
+footer .f-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start}
+footer p{font-size:.92rem}
+@media (max-width:900px){footer .f-name{white-space:nowrap}footer .f-b{display:block}}
+footer .bottom > div + div{margin-top:4px}
+footer .bottom{border-top:1px solid #1E293B;margin-top:26px;padding-top:16px;font-size:.85rem;color:#94A3B8}
+footer ul{list-style:none}
+footer li{margin-bottom:6px}
+footer a{color:#E2E8F0;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* Floating buttons (right-bottom: back-to-top above WhatsApp) */
+.wa-float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px rgba(37,211,102,.45);z-index:45;transition:transform .2s ease;text-decoration:none}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:28px;height:28px;fill:currentColor}
+.to-top{position:fixed;right:18px;bottom:82px;width:52px;height:52px;border-radius:50%;border:none;background:var(--p500);color:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(0,119,204,.45);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease;z-index:40;display:grid;place-items:center}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+@media (max-width:480px){.wa-float{right:14px;bottom:64px;width:52px;height:52px;z-index:2147483000}.to-top{right:14px;bottom:126px;width:48px;height:48px;z-index:2147482999}}
+.to-top svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.orb{animation:drift 16s ease-in-out infinite}.orb-y{animation-duration:20s;animation-delay:-6s}.orb-b{animation-duration:24s;animation-delay:-10s}@keyframes drift{0%,100%{translate:0 0}50%{translate:24px -36px}}.grp-desc{max-width:72ch;margin:-4px 0 14px;font-size:.98rem}.sub-h{font-size:1.2rem;margin:28px 0 14px}.doc-card .pdf{flex:1 1 100%;width:100%;height:min(80vh,780px);border:0;border-radius:16px;background:#fff}
+.icon-row{display:flex;flex-wrap:nowrap;gap:14px;justify-content:center;margin-top:8px}.icon-link{width:64px;height:64px;border-radius:20px;background:#fff;border:1.5px solid var(--p200);color:var(--p700);display:grid;place-items:center;box-shadow:0 10px 22px -14px rgba(0,119,204,.45);transition:transform .2s ease,background .2s ease,color .2s ease;text-decoration:none}.icon-link:hover,.icon-link:focus-visible{transform:translateY(-3px);background:var(--p500);color:#fff;border-color:var(--p500)}.icon-link svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon-link[href^="https://wa.me"] svg{fill:currentColor;stroke:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kur-panel.swap-in{animation:kurIn .45s cubic-bezier(.2,.7,.2,1) both}.kur-panel.leaving{animation:kurOut .22s ease-in both}@keyframes kurIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}@keyframes kurOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px) scale(.99)}}.kur-photos img{animation:photoIn .5s cubic-bezier(.2,.7,.2,1) both}@keyframes photoIn{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}.kur-text h3,.kur-text p{animation:textIn .5s .08s ease both}@keyframes textIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}@media (hover:hover){.nav-item.has-chev > .sub::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}.sub > .nav-item::after{content:"";position:absolute;top:0;bottom:0;right:-21px;width:21px}}.pdf-view{width:100%;display:flex;flex-direction:column;gap:14px}.pdf-view img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;box-shadow:0 6px 16px -10px rgba(15,23,42,.4)}.pdf-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}.pdf-meta{font-weight:600;color:var(--ink);font-size:.95rem}.pdf-dl{width:52px;height:52px;border-radius:50%;background:var(--p500);color:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(0,119,204,.6);transition:transform .2s ease,background .2s ease;flex:none}.pdf-dl:hover,.pdf-dl:focus-visible{background:var(--p700);transform:translateY(-2px)}.pdf-dl svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.doc-card{flex-direction:column;align-items:stretch}.visi-wrap{margin-top:28px}@media (max-width:900px){.menu-btn{display:inline-grid;place-items:center;margin-left:auto}.nav-inner{gap:0}.pdf-view{max-height:none;overflow:visible}}.pdf-actions{display:flex;align-items:center;gap:10px;flex:none}.pdf-toggle{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--p200);background:#fff;color:var(--p700);display:grid;place-items:center;cursor:pointer;transition:transform .2s ease,background .2s ease;flex:none}.pdf-toggle:hover,.pdf-toggle:focus-visible{background:var(--p50);transform:translateY(-2px)}.pdf-toggle svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.pdf-toggle .ic-show{display:none}.pdf-toggle.off .ic-show{display:block}.pdf-toggle.off .ic-hide{display:none}.pdf-view[hidden]{display:none}.pdf-view .kal-page{display:block;width:100%;height:auto;background:#fff;border-radius:10px;box-shadow:0 6px 16px -10px rgba(15,23,42,.4)}.kur-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}@media (max-width:900px){.kur-pair{grid-template-columns:1fr}}/* Keep the last lines of the curriculum text clear of the floating buttons on phones */
+@media (max-width:900px){#kurikulum{padding-bottom:200px}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}.reveal{opacity:1;transform:none}.orb{transform:none !important}}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{max-width:420px;margin:0 auto}
+  .cards,.info-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .misi-grid{grid-template-columns:1fr}
+  .kur-panel{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 20px 20px;border-bottom:1px solid var(--border);box-shadow:0 18px 30px -18px rgba(15,23,42,.3);max-height:78vh;overflow:auto}
+  .nav-links.open{display:flex}.nav-item.has-chev{flex-wrap:wrap}.nav-item.has-chev > a{flex:1 1 auto;width:auto;border-radius:999px;padding:14px 16px}.nav-item.has-chev > .nav-chev{width:auto;padding:14px 18px;border-radius:999px}.nav-item.has-chev > .sub{flex-basis:100%;width:100%}
+  .nav-links > li > a,.nav-trigger{width:100%;justify-content:flex-start;padding:14px 16px}
+  .sub{position:static;opacity:1;transform:none;pointer-events:auto;box-shadow:none;border:none;padding:0 0 0 12px;display:none}
+  .nav-item.open > .sub{display:block}
+  .sub.nested{position:static;max-height:none;overflow:visible;min-width:0;left:auto;top:auto}
+  .menu-btn{display:inline-grid;place-items:center}
+  .nav-item{width:100%}
+}
+@media (max-width:480px){
+  .container{width:min(100% - 32px,1120px)}
+  .hero{padding:40px 0 56px}
+  section{padding:60px 0}
+  .btn{width:100%}
+  .hero-actions{flex-direction:column}
+  .stage{aspect-ratio:9/16;max-height:72vh;border-radius:24px;margin:0 auto;width:min(100%,360px)}
+  .gslide video.bg{display:none}
+  .cap{left:10px;right:10px;bottom:10px;font-size:.85rem;padding:10px 12px}
+  .nav-btn{width:44px;height:44px}
+  .nav-btn.prev{left:8px}.nav-btn.next{right:8px}
+  .brand-text{font-size:.85rem}
+  .timeline{padding-left:28px}
+  .tl-item::before{left:-26px}
+  .kur-photos img{max-width:100%}.icon-link{width:54px;height:54px;border-radius:18px}.icon-row{gap:10px}
+  .controls{flex-wrap:nowrap;gap:10px;padding-right:0;margin-top:18px}
+  .controls .dots{flex:1 1 0;width:auto;max-width:none;min-width:0;padding:4px 6px;gap:0;scrollbar-width:none;justify-content:flex-start}
+  .controls .dot{width:30px;height:44px}
+  .controls .dots::-webkit-scrollbar{display:none}
+}
+/* Profil heading: one line on desktop; phones wrap */
+@media (min-width:901px){#judul-profil{max-width:none}#judul-profil h2{white-space:nowrap}}
+/* Revisi 6: desktop Sejarah full width and closer to the hero; phone floating buttons at the corner */
+@media (min-width:901px){
+  .hero{padding-bottom:48px}
+  #sejarah{padding-top:48px}
+  #sejarah .container{width:min(1120px,100% - 40px);max-width:none;margin-inline:auto}
+  #sejarah .section-head,#sejarah .timeline{max-width:none}
+}
+@media (max-width:480px){
+  .wa-float{right:10px;bottom:12px}
+  .to-top{right:10px;bottom:74px}
+}
+@media (max-width:480px){.controls .icon-btn{flex:none}}
+/* Revisi 11: the whole hero card swaps to the school photo on hover (mouse) or tap (touch) */
+.h2-br{display:inline}
+@media (min-width:901px){.h2-br{display:block}}
+.hero-card .hc-logo{position:relative;z-index:1}
+.hero-card .hc-photo{position:absolute;inset:0;z-index:3;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:50% 60%;border-radius:30px;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.hero-card.show-photo .hc-photo{opacity:1}
+.hero-card .sticker{z-index:4}
+.hero-card:focus-visible{outline:3px solid var(--p500);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.hero-card .hc-photo{transition:none}}
+/* Revisi 13: phone gap between Ekstrakurikuler chips and GALERI. The 200px bottom padding is kept only while the detail panel is open. */
+@media (max-width:900px){#kurikulum{padding-bottom:24px}#kurikulum:has(#kurPanel:not([hidden])){padding-bottom:24px}}
+/* Revisi 15: curriculum photo fills the panel; 16:9 on desktop, 1:1 on phone */
+.kur-photos{width:100%}
+.kur-photos img{width:100%;max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:900px){.kur-photos img{aspect-ratio:1/1}}
+/* Revisi 16 */
+@media (min-width:901px){.h2-nw{white-space:nowrap}
+.t-h2 .t-l2{display:block}
+@media (max-width:900px){.t-h2 .t-l1{display:block}}
+@media (min-width:901px){.t-h2 .t-l1{display:inline}}}
+.loc-card{position:relative}
+.loc-map{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#fff;opacity:0;transform:scale(.98);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.loc-map iframe{width:100%;height:100%;border:0;display:block}
+.loc-card.show-map .loc-map{opacity:1;transform:none;pointer-events:auto}
+.loc-card .loc-icon{position:relative;z-index:3}
+.loc-card.show-map .loc-addr{opacity:0}
+.loc-addr{transition:opacity .45s ease}
+.loc-icon{cursor:pointer}
+.loc-icon:focus-visible{outline:3px solid var(--p500);outline-offset:4px}
+.nav-links{transition:opacity .3s ease,transform .3s ease}
+@media (max-width:900px){
+  .nav-links{display:flex;opacity:0;transform:translateY(-10px);pointer-events:none;visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility .3s}
+  .nav-links.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+}
+/* Revisi 18-19 */
+.tur{text-align:left;margin:0 0 36px}
+#profil .tur .section-head,#profil #judul-profil{margin-bottom:14px;text-align:left}
+.tur-h{margin:0 0 18px;text-align:left;white-space:normal}
+.br-desk{display:inline}
+@media (max-width:900px){.br-desk{display:none}}
+.tur-frame{width:min(100%,calc(72vh * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:#000}
+.tur-frame video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.tur-frame{width:min(100%,340px)}}
+#testimoni .t-slider{overflow:hidden;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#testimoni .t-track{list-style:none;margin:0;padding:0;display:flex;align-items:flex-start;transition:transform .6s ease}
+#testimoni .t-slider{transition:height .4s ease}
+#testimoni .t-item{flex:0 0 100%;box-sizing:border-box;background:#fff;border:1px solid var(--border);border-radius:22px;padding:24px;display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+#testimoni .t-photo{margin:0;aspect-ratio:1/1;border-radius:18px;overflow:hidden}
+#testimoni .t-photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#testimoni .t-text{margin:0;font-size:16px;line-height:1.7;color:#444}
+#testimoni .t-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+#testimoni .t-ctrl .dots{display:flex;gap:8px}
+#testimoni .t-ctrl .dot{width:9px;height:9px;border-radius:50%;background:var(--border);border:0;padding:0;cursor:pointer}
+#testimoni .t-ctrl .dot.on{background:var(--p500,#3b82f6)}
+@media (max-width:900px){
+  #testimoni .t-item{grid-template-columns:1fr;gap:16px;padding:16px;align-items:start;align-content:start;justify-items:stretch;height:auto}
+#testimoni .t-text{display:block;overflow:visible;-webkit-line-clamp:unset;height:auto}
+  #testimoni .t-text{font-size:14px;line-height:1.6}
+}
+/* Revisi 22b: judul testimoni desktop 2 baris */
+@media (min-width:901px){#testimoni .section-head{max-width:none}#testimoni .section-head h2{white-space:normal}}
+
+/* Revisi 27: iframe = ukuran panel. Naik 12 px agar tautan Open in Maps (pojok kiri atas embed) tidak tertutup ikon lokasi; 12 px atas terpotong overflow:hidden di .loc-map. */
+.loc-map iframe{position:relative;top:-12px;height:calc(100% + 12px)}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs" aria-hidden="true"><div class="orb orb-r"></div><div class="orb orb-y"></div><div class="orb orb-b"></div></div>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#beranda" class="brand" aria-label="SD Inklusi Dewi Sartika Bandung — beranda">
+      <img src="assets/logo/sd_dewi_sartika_logo.png" alt="Logo SD Inklusi Dewi Sartika" />
+      <span class="brand-text">SD Inklusi Dewi Sartika<small>BANDUNG</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav aria-label="Menu utama">
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item has-chev" data-dd>
+          <a href="#judul-profil">Profil</a>
+          <button class="nav-trigger nav-chev" aria-expanded="false" aria-label="Buka submenu Profil"></button>
+          <ul class="sub">
+            <li><a href="#tur">Tur Sekolah</a></li><li><a href="#identitas">Identitas</a></li>
+            <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-chev" data-dd>
+          <a href="#kurikulum">Kurikulum</a>
+          <button class="nav-trigger nav-chev" aria-expanded="false" aria-label="Buka submenu Kurikulum"></button>
+          <ul class="sub">
+            <li class="nav-item" data-dd>
+              <button class="nav-trigger" aria-expanded="false" style="width:100%;justify-content:space-between">Pembiasaan</button>
+              <ul class="sub nested" id="sub-pembiasaan"></ul>
+            </li>
+            <li class="nav-item" data-dd>
+              <button class="nav-trigger" aria-expanded="false" style="width:100%;justify-content:space-between">Ekstrakurikuler</button>
+              <ul class="sub nested" id="sub-ekskul"></ul>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item has-chev" data-dd><a href="#galeri">Galeri</a><button class="nav-trigger nav-chev" aria-expanded="false" aria-label="Buka submenu Galeri"></button><ul class="sub"><li><a href="#gallery">Kegiatan</a></li><li><a href="#testimoni">Testimoni</a></li></ul></li>
+        <li class="nav-item has-chev" data-dd>
+          <a href="#kalender">Informasi</a>
+          <button class="nav-trigger nav-chev" aria-expanded="false" aria-label="Buka submenu Informasi"></button>
+          <ul class="sub">
+            <li><a href="#kalender">Kalender Akademik</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-chev" data-dd>
+          <a href="#kontak" class="nav-cta">Mari Terhubung</a>
+          <button class="nav-trigger nav-chev nav-cta" aria-expanded="false" aria-label="Buka submenu Mari Terhubung"></button>
+          <ul class="sub right">
+            <li><a href="tel:0224214290">Telepon</a></li>
+            <li><a href="https://wa.me/6282119984909?text=Halo%20Kepala%20Sekolah%20SD%20Dewi%20Sartika%2C%20saya%20orangtua%20dari" data-wa target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/sds_dewisartika" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@Sddewisartikabandung" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="mailto:sddewisartikabandung@gmail.com">Email</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div class="reveal in">
+        <h1>Langkah kecil.<br /><span class="accent">Cerita besar.</span></h1>
+        <p class="lead">Setiap perjalanan dimulai dengan rasa ingin tahu. Mari mengenal dan lebih dekat dengan sekolah kami.</p>
+        </div>
+      <div class="reveal in d2">
+        <div class="hero-card" id="hcFrame" tabindex="0" role="button" aria-pressed="false" aria-label="Lihat foto sekolah">
+          <span class="sticker">NPSN 20219596</span>
+          <img class="hc-logo" src="assets/logo/sd_dewi_sartika_logo.png" alt="Logo Yayasan Raden Dewi Sartika" />
+          <div class="tag">Yayasan Raden Dewi Sartika</div>
+          <div class="stripe" aria-hidden="true"></div>
+          <img class="hc-photo" src="assets/foto/dewi_sartika_facade.jpg" alt="Foto gedung SD-SMP Dewi Sartika Bandung" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sejarah">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Sejarah</span>
+        <h2 style="margin-top:14px"><span class="h2-nw">Menjaga warisan Raden Dewi Sartika hingga kini</span></h2>
+        <p>SD Dewi Sartika Bandung berawal dari Sakola Istri, sekolah perempuan pertama yang didirikan oleh Raden Dewi Sartika pada 16 Januari 1904 di Paseban Kulon, Pendopo Kabupaten Bandung.</p>
+      </div>
+      <div class="timeline"><article class="tl-item reveal in"><h3>Awal berdiri (1904)</h3><p>Dimulai dengan dua ruangan, 20 murid perempuan, dan tiga pengajar (Dewi Sartika, Ibu Purma, dan Ibu Uwit). Pembelajaran mencakup baca-tulis, berhitung, bahasa, serta keterampilan kewanitaan seperti menjahit dan memasak.</p></article><article class="tl-item reveal in"><h3>Pindah lokasi (1905)</h3><p>Gedungnya dibangun di lokasi yang kini menjadi kawasan SD dan SMP Dewi Sartika di Jl. Kautamaan Istri No.12, Kelurahan Balonggede, Kecamatan Regol, Kota Bandung.</p></article><article class="tl-item reveal in"><h3>Perubahan nama dan perkembangan</h3><p>Seiring waktu, namanya mengalami sejumlah penyesuaian, di antaranya Sakola Kautamaan Istri, Sakola Raden Dewi (1929), hingga Sekolah Gadis No.29 pada masa pendudukan Jepang.</p></article><article class="tl-item reveal in"><h3>Pengelolaan yayasan dan masa kini</h3><p>Setelah sempat tutup menjelang masa perang kemerdekaan, pengelolaan pendidikan dilanjutkan melalui Yayasan Raden Dewi Sartika yang berdiri pada 17 April 1951, hingga berkembang menjadi jenjang pendidikan termasuk SD Dewi Sartika.</p></article></div>
+    </div>
+  </section>
+
+  <section id="profil" class="alt">
+    <div class="container">
+      <div class="section-head reveal" id="judul-profil"><span class="kicker">Profil</span></div>
+    <div class="tur reveal" id="tur"><h2 class="tur-h">Jelajahi setiap sudut ruang belajar<br class="br-desk" /> dan berkarya kami</h2><div class="tur-frame"><video id="turVideo" src="assets/video/tur_sekolah.mp4" muted playsinline preload="metadata" loop aria-label="Video tur sekolah"></video></div></div><div class="section-head reveal" id="judul-jati"><h2 style="margin-top:14px">Jati diri, arah langkah, dan cita-cita kami</h2>
+      </div><div class="cards">
+        <article class="card reveal" id="identitas"><div class="icon-badge"><img src="assets/icons/book-open.svg" alt="" aria-hidden="true" /></div><h3>Identitas Sekolah</h3><p>SD Inklusi Dewi Sartika Bandung<br /><strong>NPSN:</strong> 20219596<br /><strong>Status:</strong> Swasta</p></article>
+        <article class="card reveal d1 loc-card"><div class="icon-badge gold loc-icon" id="locIcon" tabindex="0" role="button" aria-label="Lihat peta lokasi sekolah"><img src="assets/icons/map-pin.svg" alt="" aria-hidden="true" /></div><h3>Lokasi Sekolah</h3><p class="loc-addr">Jl. Kautamaan Istri No.12, Kelurahan Balong Gede, Kecamatan Regol, Kota Bandung, Jawa Barat.</p><div class="loc-map" aria-hidden="true"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.706133020718!2d107.6019162105756!3d-6.925687893045223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e626deb33957%3A0xd9c0e5169bcba5af!2sDewi%20Sartika%20School!5e0!3m2!1sen!2sid!4v1795730912149!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></article>
+        <article class="card reveal d2"><a class="icon-badge icon-badge-link" href="https://yrdsb001.wixsite.com/yrdsbandung" target="_blank" rel="noopener" aria-label="Buka situs Yayasan Raden Dewi Sartika (tab baru)"><img src="assets/icons/landmark.svg" alt="" aria-hidden="true" /></a><h3>Identitas Yayasan</h3><p>Yayasan Raden Dewi Sartika yang berdiri sejak 17 April 1951</p></article>
+      </div>
+    <div class="visi-wrap" id="visi-misi">
+      <div class="visi-box reveal">
+        <div class="label">Visi</div>
+        <p>Tercapainya prestasi pembelajaran yang Cageur, Bageur, Bener, Pinter, tur Singer serta suka bekerjasama berlandaskan iman dan taqwa.</p>
+      </div>
+      <h3 class="sub-h">Misi</h3>
+      <ol class="misi-grid" aria-label="Misi sekolah">
+        <li class="misi-item reveal"><span class="misi-num">1</span><span>Menyelenggarakan proses pembelajaran yang aktif, inovatif, dan berprestasi.</span></li>
+        <li class="misi-item reveal d1"><span class="misi-num">2</span><span>Menanamkan nilai karakter dan budi pekerti luhur (Cageur, Bageur, Bener, Pinter, Singer).</span></li>
+        <li class="misi-item reveal"><span class="misi-num">3</span><span>Membiasakan sikap gotong royong dan kerjasama.</span></li>
+        <li class="misi-item reveal d1"><span class="misi-num">4</span><span>Membangun landasan keimanan dan ketakwaan kepada Tuhan Yang Maha Esa dalam kehidupan sehari-hari.</span></li>
+        <li class="misi-item reveal"><span class="misi-num">5</span><span>Mendukung layanan pendidikan yang inklusif bagi peserta didik.</span></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section id="kurikulum" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Kurikulum</span>
+        <h2 style="margin-top:14px">Tumbuh lewat pembiasaan, berkembang lewat minat</h2>
+      </div>
+      <div class="kur-pair">
+      <div class="kur-group reveal" id="grp-pembiasaan">
+        <h3>Pembiasaan</h3>
+        <p class="grp-desc">Program kegiatan rutin yang dilakukan secara konsisten di lingkungan sekolah untuk membentuk karakter, kedisiplinan, dan budaya positif sejak dini. Melalui praktik baik yang dijalankan setiap hari, siswa dilatih untuk menginternalisasi nilai spiritual, tanggung jawab, dan kepedulian sosial dalam kehidupan sehari-hari.</p>
+        <ul class="chips" id="chips-pembiasaan"></ul>
+      </div>
+      <div class="kur-group reveal" id="grp-ekskul">
+        <h3>Ekstrakurikuler</h3>
+        <p class="grp-desc">Kegiatan di luar jam pelajaran yang dirancang untuk menyalurkan minat, menggali potensi, dan mengasah bakat siswa. Selain melatih kemandirian serta rasa tanggung jawab, ekstrakurikuler menjadi ruang bagi siswa untuk berinteraksi sosial, bekerja sama, dan menanamkan nilai-nilai moral dalam keseharian.</p>
+        <ul class="chips" id="chips-ekskul"></ul>
+      </div>
+    </div>
+      <div class="kur-panel" id="kurPanel" hidden aria-live="polite">
+        <div class="kur-photos" id="kurPhotos"></div>
+        <div class="kur-text"><h3 id="kurTitle"></h3><p id="kurDesc"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Galeri</span>
+        <h2 style="margin-top:14px"><span class="h2-nw">Momen berharga dalam setiap aktivitas Kami</span></h2>
+        <p>Melihat lebih dekat jejak keceriaan dan semangat belajar kami saat di sekolah</p>
+      </div>
+      <div class="gallery reveal" id="gallery">
+        <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Galeri video kegiatan sekolah"></div>
+        <button class="nav-btn prev" id="prev" aria-label="Video sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="nav-btn next" id="next" aria-label="Video berikutnya"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div class="controls">
+        <button class="icon-btn on" id="playBtn" aria-pressed="true" aria-label="Putar atau jeda"></button>
+        <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Suara hidup atau mati"></button>
+        <div class="dots" id="dots" aria-label="Pilih video"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimoni"><div class="container"><div class="section-head reveal"><span class="kicker">Testimoni</span><h2 style="margin-top:14px"><span class="t-h2"><span class="t-l1">Suara dan cerita dari keluarga besar</span><span class="t-l2">SD Dewi Sartika</span></span></h2></div><div class="t-slider reveal" id="tSlider"><ul class="t-track" id="tTrack"><li class="t-item"><figure class="t-photo"><img src="assets/foto/testimoni/testimoni_1.jpeg" alt="Foto orang tua siswa" loading="lazy" /></figure><blockquote class="t-text">Assalamualaikum warahmatullahi wabarokatuh, saya orang tua murid dari kelas 1 SD Dewi Sartika. Alhamdulillah selama saya menyekolahkan anak saya di SD Dewi Sartika saya sangat terbantu oleh para guru maupun ibu kepala sekolah. Awalnya saya sempat ragu untuk menyekolahkan anak saya yang berkebutuhan khusus, tapi setelah mendengar langsung dari teman saya yang anaknya sekolah di sini, saya meyakinkan diri untuk menyekolahkan anak saya di SD Dewi Sartika ini. Semoga SD Dewi Sartika bisa lebih maju dari sekarang, guru-gurunya bisa lebih berkembang baik dalam memberi materi maupun mendidik murid-murid agar lebih mandiri, dan kemampuan akademiknya berkembang.</blockquote></li><li class="t-item"><figure class="t-photo"><img src="assets/foto/testimoni/testimoni_2.jpeg" alt="Foto orang tua siswa" loading="lazy" /></figure><blockquote class="t-text">Assalamualaikum, perkenalkan saya Mama Shireen. Kebetulan anak saya bersekolah di SD Dewi Sartika. Sekolah ini adalah sekolah inklusi yang menerima siswa ABK ringan, dan di sekolah ini juga ada siswa reguler. Shireen sekolah di sini, banyak pengalaman yang beragam, terutama kemandirian siswa dan rasa empati terhadap siswa lainnya. Alhamdulillah, Shireen bisa saling menghargai dan menolong teman-temannya tanpa membedakan satu sama lain.</blockquote></li><li class="t-item"><figure class="t-photo"><img src="assets/foto/testimoni/testimoni_3.jpeg" alt="Foto orang tua siswa" loading="lazy" /></figure><blockquote class="t-text">Assalamualaikum, halo semua. Saya Mama Haikal &amp; Hugo. Kebetulan anak-anak saya berdua bersekolah di SD Dewi Sartika, tentunya dengan kepribadian sosial yang berbeda. Ketika Haikal sekolah di sini dengan kondisi yang berbeda, begitu banyak perubahan karena lingkungan yang bisa menerima, guru-guru yang memahami kondisi anak-anak, cara penerimaan, cara belajar yang berbeda, dan dukungan komunikasi antar orang tua murid yang lain dengan baik dan saling memahami. Alhamdulillah berkembang dengan baik, baik di sosial maupun di akademik. Hugo sekolah di sini juga banyak pengalaman hidup yang berharga, selain akademiknya yang meningkat, yang penting saling menghargai antar teman, berdampingan, memahami, dan belajar berempati.</blockquote></li><li class="t-item"><figure class="t-photo"><img src="assets/foto/testimoni/testimoni_4.jpeg" alt="Foto orang tua siswa" loading="lazy" /></figure><blockquote class="t-text">1. Lingkungan sekolah yang aman dari pembullyan, nyaman. 2. Guru-gurunya ramah, sangat sabar, dan memahami berbagai kondisi murid. 3. Pendidikannya membantu perkembangan anak.</blockquote></li><li class="t-item"><figure class="t-photo"><img src="assets/foto/testimoni/testimoni_5.jpeg" alt="Foto orang tua siswa" loading="lazy" /></figure><blockquote class="t-text">Assalamualaikum wr. wb. Saya selaku orang tua dari Fanisha Adhelia Marya ingin menyampaikan bahwa selama bersekolah di SD Dewi Sartika, Fanisha merasa sangat nyaman dan betah. Hal ini tentu tidak terlepas dari lingkungan sekolah yang positif serta bimbingan, arahan, dan ilmu luar biasa yang diberikan oleh setiap guru dengan penuh dedikasi dan ketulusan. Kami sebagai orang tua merasa sangat bersyukur karena berkat didikan, dukungan, dan bimbingan dari seluruh guru SD Dewi Sartika, Fanisha mendapatkan banyak kesempatan untuk berkembang dan mengukir prestasi. Alhamdulillah, Fanisha telah beberapa kali berhasil meraih penghargaan, baik di bidang akademik maupun nonakademik. Bagi kami, SD Dewi Sartika bukan hanya tempat untuk menimba ilmu, tetapi juga tempat Fanisha belajar membangun karakter, mengembangkan potensi diri, dan meraih berbagai pengalaman berharga. Terima kasih kepada seluruh keluarga besar SD Dewi Sartika.</blockquote></li><li class="t-item"><figure class="t-photo"><img src="assets/foto/testimoni/testimoni_6.jpeg" alt="Foto orang tua siswa" loading="lazy" /></figure><blockquote class="t-text">Assalamualaikum wr. wb. Sebagai orang tua, saya sangat bersyukur bisa menjadi bagian dari SD Dewi Sartika. Saya ucapkan terima kasih kepada semua ibu dan bapak guru yang telah mendidik dan membimbing Sulthan dengan penuh kesabaran dan perhatian. Di sekolah ini anak saya belajar tentang banyak hal, tidak hanya ilmu pengetahuan, tetapi juga tentang kedisiplinan, tanggung jawab, serta akhlak yang baik. Semoga sekolah SD Dewi Sartika ini semakin maju dan sukses ke depannya. Semoga ibu dan bapak guru senantiasa diberikan kesehatan dan semangat terus.</blockquote></li></ul></div><div class="t-ctrl"><button class="icon-btn" id="tPrev" aria-label="Sebelumnya">&#8249;</button><div class="dots" id="tDots"></div><button class="icon-btn" id="tNext" aria-label="Berikutnya">&#8250;</button></div></div></section><section id="kalender" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Informasi</span>
+        <h2 style="margin-top:14px">Kalender Akademik</h2>
+      </div>
+      <div class="doc-card reveal">
+        <div class="pdf-view" id="pdfView" hidden><img class="kal-page" src="assets/dokumen/kalender_halaman/hal-4-1200.jpg" srcset="assets/dokumen/kalender_halaman/hal-4-800.jpg 800w, assets/dokumen/kalender_halaman/hal-4-1200.jpg 1200w, assets/dokumen/kalender_halaman/hal-4-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 1000px" width="1200" height="1887" loading="lazy" decoding="async" alt="Kalender Pendidikan Kota Bandung Tahun Pelajaran 2026-2027, halaman 4" /></div>
+        <div class="pdf-bar">
+          <span class="pdf-meta" id="pdfMeta">Kalender Pendidikan Kota Bandung Tahun Ajaran 2026/2027</span><div class="pdf-actions"><button class="pdf-toggle off" id="pdfToggle" type="button" aria-expanded="false" aria-controls="pdfView" aria-label="Tampilkan dokumen kalender akademik" title="Tampilkan dokumen"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-hide"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-show"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <a class="pdf-dl" id="pdfDl" href="assets/dokumen/kalender_akademik_2026-2027.pdf" download="Kalender_Akademik_2026-2027.pdf" aria-label="Unduh Kalender Akademik 2026/2027 (PDF)" title="Unduh PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="container">
+      <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+        <h2 style="margin-top:14px">Mari Terhubung</h2>
+      </div>
+      <div class="icon-row reveal" role="list"><a class="icon-link" role="listitem" href="tel:0224214290" aria-label="Telepon 022-4214290" title="Telepon 022-4214290"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="sr">Telepon 022-4214290</span></a><a class="icon-link" role="listitem" href="https://wa.me/6282119984909?text=Halo%20Kepala%20Sekolah%20SD%20Dewi%20Sartika%2C%20saya%20orangtua%20dari" data-wa target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.82 14.14c-.25.7-1.44 1.34-1.98 1.38-.51.04-1.17.06-1.88-.12-.43-.11-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.05-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.52-.15.15-.31.31-.13.61.18.3.8 1.31 1.72 2.12 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.74-.18 1.44z"/></svg><span class="sr">WhatsApp</span></a><a class="icon-link" role="listitem" href="https://www.instagram.com/sds_dewisartika" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg><span class="sr">Instagram</span></a><a class="icon-link" role="listitem" href="https://www.youtube.com/@Sddewisartikabandung" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"/></svg><span class="sr">YouTube</span></a><a class="icon-link" role="listitem" href="mailto:sddewisartikabandung@gmail.com" aria-label="Email sddewisartikabandung@gmail.com" title="Email sddewisartikabandung@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg><span class="sr">Email sddewisartikabandung@gmail.com</span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container f-grid">
+    <div>
+      <h3 class="f-name">SD Inklusi Dewi Sartika Bandung</h3><p class="f-npsn"><span class="f-a">NPSN 20219596 · Status: Swasta · </span><span class="f-b">Yayasan Raden Dewi Sartika</span></p>
+    </div>
+  </div>
+  <div class="container bottom"><div>© SD Inklusi Dewi Sartika Bandung</div><div>Interlume.Tech - <span id="yr"></span></div></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6282119984909?text=Halo%20Kepala%20Sekolah%20SD%20Dewi%20Sartika%2C%20saya%20orangtua%20dari" data-wa target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.82 14.14c-.25.7-1.44 1.34-1.98 1.38-.51.04-1.17.06-1.88-.12-.43-.11-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.05-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.52-.15.15-.31.31-.13.61.18.3.8 1.31 1.72 2.12 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.13.07.74-.18 1.44z"/></svg>
+</a>
+<button class="to-top" id="toTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <script>
+const GALLERY = [{"src": "assets/video/ekstrakulikuler_pramuka2.mp4", "caption": "Ekstrakurikuler Pramuka"}, {"src": "assets/video/ekstrakurikuler_angklung.mp4", "caption": "Ekstrakurikuler Angklung"}, {"src": "assets/video/ekstrakurikuler_blue_team.mp4", "caption": "Ekstrakurikuler Blue Team"}, {"src": "assets/video/ekstrakurikuler_coding.mp4", "caption": "Ekstrakurikuler Coding"}, {"src": "assets/video/ekstrakurikuler_futsal.mp4", "caption": "Ekstrakurikuler Futsal"}, {"src": "assets/video/ekstrakurikuler_pramuka1.mp4", "caption": "Ekstrakurikuler Pramuka"}, {"src": "assets/video/kegiatan_gerak_literasi.mp4", "caption": "Kegiatan Gerak Literasi"}, {"src": "assets/video/kegiatan_jumat_berkah.mp4", "caption": "Kegiatan Jumat Berkah"}, {"src": "assets/video/kegiatan_praktek_renang.mp4", "caption": "Kegiatan Praktek Renang"}, {"src": "assets/video/kegiatan_smart_edu_goes_to_school.mp4", "caption": "Kegiatan Smart Edu Goes to School"}, {"src": "assets/video/pembiasaan__upacara_bendera.mp4", "caption": "Pembiasaan Upacara Bendera"}];
+const KUR = [{"id": "angklung", "nama": "Angklung", "grup": "ekskul", "desc": "Ekskul angklung adalah ekstrakurikuler yang mengajarkan siswa cara memainkan alat musik tradisional angklung. Kegiatan ini umumnya melibatkan pelatihan teknik bermain angklung, belajar lagu-lagu daerah, dan kolaborasi untuk menciptakan harmoni. Tujuan utama ekskul ini adalah melestarikan budaya Indonesia, mengembangkan keterampilan musik, dan meningkatkan rasa kebersamaan antar siswa.", "fotoDesk": ["assets/foto/desktop/ekstrakurikuler_angklung_desktop.jpeg"], "fotoHp": ["assets/foto/hp/ekstrakurikuler_angklung_hp.jpeg"]}, {"id": "tahfidz", "nama": "Tahfidz", "grup": "ekskul", "desc": "Kegiatan di luar jam pelajaran yang bertujuan untuk membantu siswa menghafal Al-Qur'an dengan benar dan baik. Kegiatan ini seringkali melibatkan pembinaan hafalan, setoran hafalan, dan juga pembelajaran tentang tajwid serta makhorji huruf.", "fotoDesk": ["assets/foto/desktop/ekstrakurikuler_tahfidz_desktop.jpg"], "fotoHp": ["assets/foto/hp/ekstrakurikuler_tahfidz_hp.jpg"]}, {"id": "futsal", "nama": "Futsal", "grup": "ekskul", "desc": "Ekstrakurikuler futsal adalah kegiatan olahraga yang diadakan di sekolah untuk memberikan kesempatan bagi siswa untuk bermain futsal dan mengembangkan keterampilan mereka dalam olahraga. Kegiatan ekstrakurikuler ini dilakukan pada hari Selasa setiap pekannya.", "fotoDesk": ["assets/foto/desktop/ekstrakurikuler_futsal_desktop.jpg"], "fotoHp": ["assets/foto/hp/ekstrakurikuler_futsal_hp.jpg"]}, {"id": "pramuka", "nama": "Pramuka", "grup": "ekskul", "desc": "Ekstrakurikuler Pramuka di sekolah bertujuan untuk membentuk karakter dan jiwa kepemimpinan peserta didik, serta menumbuhkan rasa nasionalisme. Pramuka juga mengajarkan nilai-nilai kejujuran, disiplin, tanggung jawab, dan kepedulian sosial.", "fotoDesk": ["assets/foto/desktop/ekstrakurikuler_pramuka_desktop.jpg"], "fotoHp": ["assets/foto/hp/ekstrakurikuler_pramuka_hp.jpg"]}, {"id": "literasi", "nama": "Literasi", "grup": "ekskul", "desc": "Ekskul literasi adalah kegiatan ekstrakurikuler yang bertujuan untuk mengembangkan kemampuan literasi peserta didik, yaitu kemampuan dalam mengolah dan memahami informasi melalui proses membaca dan menulis.", "fotoDesk": ["assets/foto/desktop/ekstrakurikuler_literasi_desktop.jpg"], "fotoHp": ["assets/foto/hp/ekstrakurikuler_literasi_hp.jpg"]}, {"id": "coding", "nama": "Coding", "grup": "ekskul", "desc": "Ekstrakurikuler coding mengenalkan dasar-dasar pemrograman dan teknologi digital kepada siswa melalui pembuatan proyek sederhana seperti animasi maupun gim edukatif. Kegiatan ini bertujuan melatih kemampuan berpikir logis, pemecahan masalah, dan kreativitas sejak dini.", "fotoDesk": ["assets/foto/desktop/ekstrakurikuler_coding_desktop.jpg"], "fotoHp": ["assets/foto/hp/ekstrakurikuler_coding_hp.jpg"]}, {"id": "blue-team", "nama": "Blue Team", "grup": "ekskul", "desc": "Ekstrakurikuler Blue Team mengajarkan siswa untuk peduli lingkungan dengan melibatkan peran aktif siswa dalam menjaga kebersihan, ketertiban, serta kelestarian area sekolah secara bergotong royong.", "fotoDesk": ["assets/foto/desktop/ekstrakurikuler_blue_team_desktop.jpeg"], "fotoHp": ["assets/foto/hp/ekstrakurikuler_blue_team_hp.jpeg"]}, {"id": "upacara", "nama": "Upacara Bendera", "grup": "pembiasaan", "desc": "Kegiatan rutin setiap hari Senin yang bertujuan menumbuhkan rasa cinta tanah air, jiwa nasionalisme, serta melatih kedisiplinan dan tanggung jawab siswa.", "fotoDesk": ["assets/foto/desktop/pembiasaan_upacara_bendera_desktop.jpeg"], "fotoHp": ["assets/foto/hp/pembiasaan_upacara_bendera_hp.jpeg"]}, {"id": "kultum", "nama": "Kultum", "grup": "pembiasaan", "desc": "Program pembinaan karakter religius berupa penyampaian ceramah singkat yang melatih keberanian siswa berbicara di depan umum sekaligus memperdalam pemahaman nilai-nilai keislaman.", "fotoDesk": ["assets/foto/desktop/pembiasaan_kultum_desktop.jpg"], "fotoHp": ["assets/foto/hp/pembiasaan_kultum_hp.jpg"]}, {"id": "senam", "nama": "Senam Bersama", "grup": "pembiasaan", "desc": "Kegiatan olahraga rutin untuk menjaga kebugaran jasmani, meningkatkan kesehatan fisik, serta membangun semangat kebersamaan seluruh warga sekolah sebelum memulai aktivitas belajar.", "fotoDesk": ["assets/foto/desktop/pembiasaan_senam_bersama_desktop.jpg"], "fotoHp": ["assets/foto/hp/pembiasaan_senam_bersama_hp.jpg"]}, {"id": "asmaul", "nama": "Asmaul Husna", "grup": "pembiasaan", "desc": "Pembiasaan membaca dan melafalkan 99 nama baik Allah Swt. secara bersama-sama untuk menanamkan nilai spiritual, ketenangan hati, serta memperkuat karakter religius siswa sejak dini.", "fotoDesk": ["assets/foto/desktop/pembiasaan_asmaul_husna_desktop.jpg"], "fotoHp": ["assets/foto/hp/pembiasaan_asmaul_husna_hp.jpg"]}, {"id": "literasi-pagi", "nama": "Literasi", "grup": "pembiasaan", "desc": "Kegiatan membaca dan mengulas buku secara rutin sebelum jam pelajaran dimulai guna menumbuhkan minat baca, memperluas wawasan, serta melatih daya pikir kritis siswa.", "fotoDesk": ["assets/foto/desktop/pembiasaan_literasi_desktop.jpg"], "fotoHp": ["assets/foto/hp/pembiasaan_literasi_hp.jpg"]}];
+
+/* Nav shadow, back-to-top, orb movement tied to scroll */
+const nav = document.getElementById('nav');
+const toTop = document.getElementById('toTop');
+const root = document.documentElement;
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 8);
+  toTop.classList.toggle('show', window.scrollY > 120);
+  root.style.setProperty('--sy', String(window.scrollY));
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* Mobile menu + dropdowns (tap to open on touch/narrow screens, hover on desktop) */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+const canHover = () => window.matchMedia('(hover:hover)').matches;
+function setOpen(item, open) {
+  if (!open) {
+    // closing a parent also closes its nested flyouts, so no hidden panel keeps catching clicks
+    item.querySelectorAll('[data-dd].open').forEach(d => {
+      d.classList.remove('open');
+      d.querySelectorAll(':scope > .nav-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    });
+  }
+  item.classList.toggle('open', open);
+  item.querySelectorAll(':scope > .nav-trigger').forEach(b => b.setAttribute('aria-expanded', String(open)));
+}
+function closeSiblings(item) {
+  item.parentElement.querySelectorAll(':scope > [data-dd].open').forEach(s => { if (s !== item) setOpen(s, false); });
+}
+function closeMenus() {
+  document.querySelectorAll('[data-dd].open').forEach(i => setOpen(i, false));
+}
+// Mouse: hover opens (brief: klik atau hover). The short grace period lets the pointer cross into the flyout.
+document.querySelectorAll('[data-dd]').forEach(item => {
+  let t = null;
+  item.addEventListener('mouseenter', () => {
+    if (!canHover()) return;
+    clearTimeout(t);
+    closeSiblings(item);
+    setOpen(item, true);
+  });
+  item.addEventListener('mouseleave', () => {
+    if (!canHover()) return;
+    clearTimeout(t);
+    t = setTimeout(() => setOpen(item, false), 160);
+  });
+});
+// Click or tap: with a mouse, hover has already opened it, so a click keeps it open; on touch it toggles.
+document.querySelectorAll('[data-dd] > .nav-trigger').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const item = btn.parentElement;
+    closeSiblings(item);
+    setOpen(item, canHover() ? true : !item.classList.contains('open'));
+  });
+});
+// Clicking outside the menu, or scrolling the page, closes every open menu.
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-dd]')) closeMenus(); });
+window.addEventListener('scroll', () => closeMenus(), { passive: true });
+// Layout position (offsetTop chain), not getBoundingClientRect: .reveal adds translateY(22px) until the section is in view.
+function docTop(el) {
+  let y = 0;
+  for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+  return y;
+}
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (!el || el.hidden) return;
+  closeMenus(null);
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  const top = docTop(el) - (nav.offsetHeight + 20);
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+navLinks.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', (e) => {
+  const id = a.getAttribute('href').slice(1);
+  if (!document.getElementById(id)) return;
+  e.preventDefault();
+  goTo(id);
+}));
+
+/* Reveal on scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+
+/* Kurikulum chips: click or hover shows photo + description */
+const ekskulChips = document.getElementById('chips-ekskul');
+const pembiasaanChips = document.getElementById('chips-pembiasaan');
+const kurPanel = document.getElementById('kurPanel');
+const kurTitle = document.getElementById('kurTitle');
+const kurDesc = document.getElementById('kurDesc');
+const kurPhotos = document.getElementById('kurPhotos');
+const subEkskul = document.getElementById('sub-ekskul');
+const subPemb = document.getElementById('sub-pembiasaan');
+let activeKur = null;
+const isPhoneKur = () => window.matchMedia('(max-width: 900px)').matches;
+const fotoList = item => (isPhoneKur() ? item.fotoHp : item.fotoDesk) || [];
+
+const kurPair = document.querySelector('.kur-pair');
+const wideKur = window.matchMedia('(min-width: 901px)');
+function placePanel(item) {
+  if (wideKur.matches) {
+    // Desktop: the panel spans the full width under both lists
+    if (kurPanel.previousElementSibling !== kurPair) kurPair.after(kurPanel);
+    return;
+  }
+  // Phone and tablet: the panel sits under the group that was tapped
+  const grp = document.getElementById(item.grup === 'ekskul' ? 'grp-ekskul' : 'grp-pembiasaan');
+  if (kurPanel.previousElementSibling !== grp) grp.after(kurPanel);
+}
+const onKurLayout = () => { if (activeKur) { const id = activeKur; activeKur = null; showKur(id, false); } };
+if (wideKur.addEventListener) wideKur.addEventListener('change', onKurLayout); else wideKur.addListener(onKurLayout);
+function scrollGroupIntoView(grup) {
+  // Show the whole block: group title, description, chips and the photo panel. If it is taller than the screen, show the panel instead.
+  setTimeout(() => {
+    const grp = document.getElementById(grup === 'ekskul' ? 'grp-ekskul' : 'grp-pembiasaan');
+    const pad = 12;
+    const vhTop = nav.offsetHeight + pad;
+    const vhBottom = window.innerHeight - pad;
+    const avail = vhBottom - vhTop;
+    const groupTop = docTop(grp);
+    const panelTop = docTop(kurPanel);
+    const panelBottom = panelTop + kurPanel.offsetHeight;
+    let target;
+    if (panelBottom - groupTop <= avail) target = groupTop - vhTop;
+    else if (panelBottom - panelTop <= avail) target = panelBottom - vhBottom;
+    else target = panelTop - vhTop;
+    window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+  }, 240);
+}
+let kurTimer = null;
+function showKur(id, animate, src) {
+  const item = KUR.find(k => k.id === id);
+  if (!item) return;
+  if (id === activeKur && !kurPanel.hidden) return;
+  activeKur = id;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fill = () => {
+    const before = src ? src.getBoundingClientRect().top : null;
+    placePanel(item);
+    if (src && before !== null) {
+      const delta = src.getBoundingClientRect().top - before;
+      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
+    }
+    kurPanel.hidden = false;
+    kurPanel.classList.remove('leaving');
+    kurTitle.textContent = item.nama;
+    kurDesc.textContent = item.desc;
+    kurPhotos.innerHTML = '';
+    if (fotoList(item).length) {
+      fotoList(item).forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Foto ' + item.nama;
+        img.style.animationDelay = (i * 0.08) + 's';
+        kurPhotos.appendChild(img);
+      });
+    } else {
+      const p = document.createElement('div');
+      p.className = 'nophoto';
+      p.textContent = 'Foto belum tersedia';
+      kurPhotos.appendChild(p);
+    }
+    kurPanel.classList.remove('swap-in');
+    void kurPanel.offsetWidth;
+    kurPanel.classList.add('swap-in');
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === id));
+    document.querySelectorAll('.sub a[data-id]').forEach(a => a.classList.toggle('on', a.dataset.id === id));
+  };
+  if (animate && !kurPanel.hidden && !reduce) {
+    kurPanel.classList.add('leaving');
+    clearTimeout(kurTimer);
+    kurTimer = setTimeout(fill, 220);
+  } else {
+    fill();
+  }
+}
+
+function hideKur() {
+  if (kurPanel.hidden) return;
+  activeKur = null;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.sub a[data-id]').forEach(a => a.classList.remove('on'));
+  const done = () => { kurPanel.hidden = true; kurPanel.classList.remove('leaving'); };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  kurPanel.classList.add('leaving');
+  clearTimeout(kurTimer); kurTimer = setTimeout(done, 220);
+}
+KUR.forEach(item => {
+  const chip = document.createElement('button');
+  chip.className = 'chip' + (item.grup === 'ekskul' ? '' : ' gold');
+  chip.textContent = item.nama;
+  chip.dataset.id = item.id;
+  chip.addEventListener('click', () => {
+    if (activeKur === item.id && !kurPanel.hidden) { hideKur(); return; }
+    showKur(item.id, true, chip); scrollGroupIntoView(item.grup);
+  });
+  (item.grup === 'ekskul' ? ekskulChips : pembiasaanChips).appendChild(chip);
+
+  const link = document.createElement('a');
+  link.href = '#kurikulum';
+  link.textContent = item.nama;
+  link.dataset.id = item.id;
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    showKur(item.id, true, link);
+    closeMenus(null);
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    scrollGroupIntoView(item.grup);
+  });
+  const li = document.createElement('li');
+  li.appendChild(link);
+  (item.grup === 'ekskul' ? subEkskul : subPemb).appendChild(li);
+});
+
+/* Gallery: autoplay one clip at a time, advance on end; play/pause and sound icons */
+const stage = document.getElementById('stage');
+const dotsWrap = document.getElementById('dots');
+const playBtn = document.getElementById('playBtn');
+const soundBtn = document.getElementById('soundBtn');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+let current = 0;
+let autoplay = true;
+let soundOn = false;
+
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const ICON_VOL_ON = '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>';
+const ICON_VOL_OFF = '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+
+function syncIcons() {
+  playBtn.innerHTML = autoplay ? ICON_PAUSE : ICON_PLAY;
+  playBtn.setAttribute('aria-label', autoplay ? 'Jeda video' : 'Putar video');
+  playBtn.setAttribute('aria-pressed', String(autoplay));
+  playBtn.classList.toggle('on', autoplay);
+  soundBtn.innerHTML = soundOn ? ICON_VOL_ON : ICON_VOL_OFF;
+  soundBtn.setAttribute('aria-label', soundOn ? 'Matikan suara' : 'Hidupkan suara');
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.classList.toggle('on', soundOn);
+}
+
+function playSafe(v) {
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {
+    // Browser blocked unmuted playback: fall back to muted and keep the sound icon truthful.
+    v.muted = true;
+    if (soundOn) { soundOn = false; syncIcons(); }
+    v.play().catch(() => {});
+  });
+}
+
+const slides = GALLERY.map((item, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'gslide';
+  const bg = document.createElement('video');
+  bg.className = 'bg';
+  bg.src = item.src;
+  bg.muted = true; bg.loop = true; bg.preload = 'metadata';
+  bg.setAttribute('aria-hidden', 'true'); bg.setAttribute('muted', ''); bg.setAttribute('playsinline', '');
+  wrap.appendChild(bg);
+  const v = document.createElement('video');
+  v.className = 'main';
+  v.src = item.src;
+  v.muted = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'metadata';
+  v.setAttribute('aria-label', item.caption);
+  v.addEventListener('ended', () => { if (autoplay) show(current + 1); });
+  v.addEventListener('error', () => { if (i === current && autoplay) show(current + 1); });
+  wrap.appendChild(v);
+  const cap = document.createElement('div');
+  cap.className = 'cap';
+  cap.innerHTML = '<span></span><span class="counter">' + (i + 1) + ' / ' + GALLERY.length + '</span>';
+  cap.firstChild.textContent = item.caption;
+  wrap.appendChild(cap);
+  stage.appendChild(wrap);
+
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', 'Video ' + (i + 1) + ': ' + item.caption);
+  d.innerHTML = '<span></span>';
+  d.addEventListener('click', () => show(i, true));
+  dotsWrap.appendChild(d);
+  return wrap;
+});
+
+const bar = document.createElement('div');
+bar.className = 'progress';
+stage.appendChild(bar);
+
+function syncBg(slide, on) {
+  const bg = slide.querySelector('video.bg');
+  if (!bg) return;
+  if (on) { bg.currentTime = 0; if (autoplay && bg.offsetParent) bg.play().catch(() => {}); }
+  else bg.pause();
+}
+
+function show(i) {
+  const n = GALLERY.length;
+  current = (i + n) % n;
+  slides.forEach((s, k) => {
+    const v = s.querySelector('video.main');
+    if (k === current) {
+      s.classList.add('active');
+      v.currentTime = 0;
+      v.muted = !soundOn;
+      if (autoplay) playSafe(v);
+      syncBg(s, true);
+    } else {
+      s.classList.remove('active');
+      v.pause();
+      syncBg(s, false);
+    }
+  });
+  [...dotsWrap.children].forEach((d, k) => d.classList.toggle('on', k === current));
+  const act = dotsWrap.children[current];
+  if (act && dotsWrap.scrollWidth > dotsWrap.clientWidth) {
+    const target = act.offsetLeft - dotsWrap.clientWidth / 2 + act.clientWidth / 2;
+    dotsWrap.scrollTo({ left: Math.max(0, Math.min(target, dotsWrap.scrollWidth - dotsWrap.clientWidth)), behavior: 'smooth' });
+    updateDotFades();
+  }
+}
+
+function setAutoplay(on) {
+  autoplay = on;
+  syncIcons();
+  const s = slides[current];
+  const v = s.querySelector('video.main');
+  const bg = s.querySelector('video.bg');
+  if (on) { playSafe(v); if (bg && bg.offsetParent) bg.play().catch(() => {}); }
+  else { v.pause(); if (bg) bg.pause(); }
+}
+
+playBtn.addEventListener('click', () => setAutoplay(!autoplay));
+soundBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  syncIcons();
+  const v = slides[current].querySelector('video.main');
+  v.muted = !soundOn;
+  if (autoplay) playSafe(v);
+});
+prevBtn.addEventListener('click', () => show(current - 1));
+nextBtn.addEventListener('click', () => show(current + 1));
+/* Swipe / drag to change video: touch finger on phones, mouse drag on desktop. Vertical movement is left to the page (touch-action: pan-y). */
+(() => {
+  let startX = 0, startY = 0, dx = 0, active = false, pid = null, locked = false;
+  const THRESH = 48;
+  const reset = () => { active = false; locked = false; dx = 0; stage.classList.remove('dragging'); };
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    active = true; locked = false; pid = e.pointerId; startX = e.clientX; startY = e.clientY; dx = 0;
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!active || e.pointerId !== pid) return;
+    if (e.pointerType === 'mouse' && !(e.buttons & 1)) { reset(); return; }
+    const ddx = e.clientX - startX, ddy = e.clientY - startY;
+    if (!locked) {
+      if (Math.abs(ddx) < 10 && Math.abs(ddy) < 10) return;
+      if (Math.abs(ddy) > Math.abs(ddx)) { reset(); return; }
+      locked = true; stage.classList.add('dragging');
+    }
+    dx = ddx;
+  });
+  const finish = (e) => {
+    if (!active || (e && e.pointerId !== pid)) return;
+    const wasDrag = locked;
+    const moved = dx;
+    reset();
+    if (!wasDrag) return;
+    if (moved <= -THRESH) show(current + 1);
+    else if (moved >= THRESH) show(current - 1);
+  };
+  stage.addEventListener('pointerup', finish);
+  stage.addEventListener('pointercancel', () => reset());
+})();
+document.getElementById('gallery').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') show(current + 1);
+  if (e.key === 'ArrowLeft') show(current - 1);
+});
+
+function tick() {
+  const v = slides[current].querySelector('video.main');
+  const pct = v.duration ? (v.currentTime / v.duration) * 100 : 0;
+  bar.style.width = pct + '%';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* Eye icon: show or hide the calendar page. The download link is a separate element and is not affected. */
+(() => {
+  const btn = document.getElementById('pdfToggle');
+  const view = document.getElementById('pdfView');
+  btn.addEventListener('click', () => {
+    const hide = !view.hidden;
+    view.hidden = hide;
+    btn.setAttribute('aria-expanded', String(!hide));
+    btn.setAttribute('aria-label', hide ? 'Tampilkan dokumen kalender akademik' : 'Sembunyikan dokumen kalender akademik');
+    btn.title = hide ? 'Tampilkan dokumen' : 'Sembunyikan dokumen';
+    btn.classList.toggle('off', hide);
+  });
+})();
+/* Kalender Akademik: the menu only reveals and scrolls to this section. The pages are plain images, so the PDF is never requested here; only the download icon links to the file. */
+function openKalender() {
+  document.getElementById('kalender').hidden = false;
+  goTo('kalender');
+}
+document.querySelectorAll('a[href="#kalender"]').forEach(a => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  openKalender();
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  document.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
+}));
+if (location.hash === '#kalender') openKalender();
+
+/* WhatsApp destination: country code + number, no '+' or spaces. */
+const WA_NUMBER = '6282119984909';
+document.querySelectorAll('a[data-wa]').forEach(a => {
+  a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Halo Kepala Sekolah SD Dewi Sartika, saya orangtua dari');
+});
+
+/* Gallery dots: fade only the edge that still has hidden dots */
+function updateDotFades() {
+  const max = dotsWrap.scrollWidth - dotsWrap.clientWidth;
+  dotsWrap.classList.toggle('fade-l', dotsWrap.scrollLeft > 4);
+  dotsWrap.classList.toggle('fade-r', max > 4 && dotsWrap.scrollLeft < max - 4);
+}
+dotsWrap.addEventListener('scroll', updateDotFades, { passive: true });
+window.addEventListener('resize', updateDotFades);
+syncIcons();
+show(0);
+updateDotFades();
+
+/* Revisi 12: hero card logo <-> school photo. Mouse: hover swaps to the photo and back.
+   Touch: tap inside the card shows the photo; tap outside the card returns to the logo. */
+(() => {
+  const f = document.getElementById('hcFrame');
+  if (!f) return;
+  let lastType = 'mouse';
+  const set = on => { f.classList.toggle('show-photo', on); f.setAttribute('aria-pressed', String(on)); };
+  f.addEventListener('pointerdown', e => { lastType = e.pointerType; });
+  f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
+  f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+  f.addEventListener('click', () => { if (lastType !== 'mouse') set(true); });
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!f.classList.contains('show-photo')); } });
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' && !f.contains(e.target)) set(false);
+  }, true);
+})();
+
+/* Revisi 26: ikon lokasi klik = tampil peta, klik lagi = kembali ke alamat. Hover dan tap di luar tidak menutup peta. */
+(() => {
+  const card = document.querySelector('.loc-card'); const ic = document.getElementById('locIcon');
+  const map = card && card.querySelector('.loc-map');
+  if (!card || !ic || !map) return;
+  const toggle = () => {
+    const on = !card.classList.contains('show-map');
+    card.classList.toggle('show-map', on);
+    map.setAttribute('aria-hidden', String(!on));
+    ic.setAttribute('aria-expanded', String(on));
+  };
+  ic.addEventListener('click', toggle);
+  ic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+})();
+
+/* Revisi 29: Tur Sekolah. HP: play+unmute saat sebagian frame terlihat, pause+mute saat keluar viewport. Desktop: hanya saat seluruh video terlihat (ratio >= 0.99). */
+(() => {
+  const v = document.getElementById('turVideo');
+  if (!v || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const phone = window.matchMedia('(max-width: 900px)').matches;
+      if (phone ? en.isIntersecting : en.intersectionRatio >= 0.99) {
+        v.muted = false;
+        v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+      } else {
+        v.pause(); v.muted = true;
+      }
+    });
+  }, { threshold: [0, 0.01, 0.99, 1] });
+  io.observe(v);
+})();
+/* Revisi 18-19 JS: testimoni slider, swipe kiri/kanan (touch & mouse), auto 10 dtk */
+(() => {
+  const view = document.getElementById('tSlider'); const track = document.getElementById('tTrack');
+  const dots = document.getElementById('tDots'); const prev = document.getElementById('tPrev'); const next = document.getElementById('tNext');
+  if (!view || !track) return;
+  const n = track.children.length; let page = 0, timer = null, sx = null;
+  track.querySelectorAll('img').forEach(i => { i.draggable = false; });
+  const fitH = () => { const it = track.children[page]; if (it) view.style.height = it.offsetHeight + 'px'; };
+  const draw = () => {
+    track.style.transform = 'translateX(' + (-page * view.clientWidth) + 'px)';
+    fitH();
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === page));
+  };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => { page = (page + 1) % n; draw(); }, 10000); };
+  const go = i => { page = (i + n) % n; draw(); restart(); };
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('button'); b.className = 'dot'; b.setAttribute('aria-label', 'Testimoni ' + (i + 1));
+    b.addEventListener('click', () => go(i)); dots.appendChild(b);
+  }
+  prev.addEventListener('click', () => go(page - 1));
+  next.addEventListener('click', () => go(page + 1));
+  view.addEventListener('pointerdown', e => { sx = e.clientX; view.setPointerCapture(e.pointerId); clearInterval(timer); });
+  view.addEventListener('pointerup', e => {
+    if (sx === null) return; const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) go(page + (dx < 0 ? 1 : -1)); else { draw(); restart(); }
+  });
+  view.addEventListener('pointercancel', () => { sx = null; draw(); restart(); });
+  view.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') clearInterval(timer); });
+  view.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && sx === null) restart(); });
+  window.addEventListener('resize', draw);
+  window.addEventListener('load', fitH);
+  draw(); restart();
+})();
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
