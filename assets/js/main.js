@@ -261,20 +261,48 @@ function playSafe(v) {
   });
 }
 
+/* Revisi IDM + lazy loading: video galeri via blob agar IDM tidak menangkap URL .mp4; cache per URL dipakai bersama bg+main. */
+const blobCache = {};
+async function armVideo(v) {
+  const url = v.dataset.src;
+  if (!url) return;
+  v.removeAttribute('data-src');
+  try {
+    if (!blobCache[url]) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      blobCache[url] = URL.createObjectURL(await r.blob());
+    }
+    v.src = blobCache[url];
+  } catch (e) {
+    v.src = url; /* fallback ke file langsung */
+  }
+  v.preload = 'metadata';
+}
+function ensureArmed(v, then) {
+  if (!v) { if (then) then(); return; }
+  if (v.src || !v.dataset.src) { if (then) then(); return; }
+  armVideo(v).then(() => { if (then) then(); }).catch(() => {});
+}
+function armVideoDirect(v) {
+  if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+}
+let stageArmed = false;
+
 const slides = GALLERY.map((item, i) => {
   const wrap = document.createElement('div');
   wrap.className = 'gslide';
   const bg = document.createElement('video');
   bg.className = 'bg';
-  bg.src = item.src;
-  bg.muted = true; bg.loop = true; bg.preload = 'metadata';
+  bg.dataset.src = item.src;
+  bg.muted = true; bg.loop = true; bg.preload = 'none';
   bg.setAttribute('aria-hidden', 'true'); bg.setAttribute('muted', ''); bg.setAttribute('playsinline', '');
   wrap.appendChild(bg);
   const v = document.createElement('video');
   v.className = 'main';
-  v.src = item.src;
+  v.dataset.src = item.src;
   v.muted = true;
-  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'metadata';
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none';
   v.setAttribute('aria-label', item.caption);
   v.addEventListener('ended', () => { if (autoplay) show(current + 1); });
   v.addEventListener('error', () => { if (i === current && autoplay) show(current + 1); });
@@ -313,10 +341,11 @@ function show(i) {
     const v = s.querySelector('video.main');
     if (k === current) {
       s.classList.add('active');
-      v.currentTime = 0;
-      v.muted = !soundOn;
-      if (autoplay) playSafe(v);
-      syncBg(s, true);
+      if (stageArmed) {
+        ensureArmed(v, () => { v.currentTime = 0; v.muted = !soundOn; if (autoplay) playSafe(v); });
+        const bgEl = s.querySelector('video.bg');
+        if (bgEl) ensureArmed(bgEl, () => syncBg(s, true));
+      }
     } else {
       s.classList.remove('active');
       v.pause();
@@ -338,7 +367,7 @@ function setAutoplay(on) {
   const s = slides[current];
   const v = s.querySelector('video.main');
   const bg = s.querySelector('video.bg');
-  if (on) { playSafe(v); if (bg && bg.offsetParent) bg.play().catch(() => {}); }
+  if (on) { ensureArmed(v, () => playSafe(v)); if (bg && bg.offsetParent) ensureArmed(bg, () => bg.play().catch(() => {})); }
   else { v.pause(); if (bg) bg.pause(); }
 }
 
@@ -347,8 +376,7 @@ soundBtn.addEventListener('click', () => {
   soundOn = !soundOn;
   syncIcons();
   const v = slides[current].querySelector('video.main');
-  v.muted = !soundOn;
-  if (autoplay) playSafe(v);
+  ensureArmed(v, () => { v.muted = !soundOn; if (autoplay) playSafe(v); });
 });
 prevBtn.addEventListener('click', () => show(current - 1));
 nextBtn.addEventListener('click', () => show(current + 1));
@@ -441,6 +469,15 @@ window.addEventListener('resize', updateDotFades);
 syncIcons();
 show(0);
 updateDotFades();
+/* Revisi IDM: arm galeri hanya saat #stage masuk viewport, bukan saat halaman dimuat */
+(() => {
+  const st = document.getElementById('stage');
+  if (!st || !('IntersectionObserver' in window)) { stageArmed = true; show(current); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting && !stageArmed) { stageArmed = true; io.disconnect(); show(current); } });
+  }, { threshold: 0.15 });
+  io.observe(st);
+})();
 
 /* Revisi 12: hero card logo <-> school photo. Mouse: hover swaps to the photo and back.
    Touch: tap inside the card shows the photo; tap outside the card returns to the logo. */
@@ -482,6 +519,7 @@ updateDotFades();
     entries.forEach(en => {
       const phone = window.matchMedia('(max-width: 900px)').matches;
       if (phone ? en.isIntersecting : en.intersectionRatio >= 0.99) {
+        armVideoDirect(v);
         v.muted = false;
         v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
       } else {
@@ -525,3 +563,90 @@ updateDotFades();
   draw(); restart();
 })();
 document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ===== Struktur Organisasi Sekolah ===== */
+const STRUKTUR_ROWS = [
+  [{ g:'assets/foto/struktur/struktur_01.webp', n:'Lies Widia Farid Supiandi, S.Pd.I.', j:'Kepala Sekolah' }],
+  [{ g:'assets/foto/struktur/struktur_03.webp', n:'Elviana Nuraena, S.Pd.', j:'Tenaga Perpustakaan' },
+   { g:'assets/foto/struktur/struktur_02.webp', n:'Yusi Lasniasih, A.Md.Ak.', j:'Tenaga Administrasi' }],
+  [{ g:'assets/foto/struktur/struktur_04.webp', n:'Mina, S.Pd.', j:'Guru Kelas 1' },
+   { g:'assets/foto/struktur/struktur_05.webp', n:'Mega Ramdanita Ria, S.E.', j:'Guru Kelas 2' },
+   { g:'assets/foto/struktur/struktur_06.webp', n:'Nida Nur Rosiddah, S.Pd.', j:'Guru Kelas 3' }],
+  [{ g:'assets/foto/struktur/struktur_07.webp', n:'Mida Siti Hamidah', j:'Guru Kelas 4' },
+   { g:'assets/foto/struktur/struktur_03.webp', n:'Elviana Nuraena, S.Pd.', j:'Guru Kelas 5' },
+   { g:'assets/foto/struktur/struktur_08.webp', n:'Ike Herawati', j:'Guru Kelas 6' }],
+  [{ g:'assets/foto/struktur/struktur_09.webp', n:'Azzahra Khoirunnisa, S.Pd.', j:'Guru PAI' },
+   { g:'assets/foto/struktur/struktur_10.webp', n:'Fajar Sulthoni, S.Pd.', j:'Guru PJOK' }],
+  [{ g:'assets/foto/struktur/struktur_11.webp', n:'Andita Santika Dewi S., S.I.P.', j:'Guru Pendamping' },
+   { g:'assets/foto/struktur/struktur_12.webp', n:'Muhammad Fariz Heriandi, S.Pd.', j:'Guru Pendamping' },
+   { g:'assets/foto/struktur/struktur_13.webp', n:'Febri', j:'Guru Pendamping' }]
+];
+(() => {
+  const sec = document.getElementById('struktur');
+  const body = document.getElementById('stBody');
+  if (!sec || !body) return;
+  const card = p => '<div class="st-card"><img src="' + p.g + '" alt="Foto ' + p.n + '" loading="lazy"><div class="st-nama">' + p.n + '</div><div class="st-jab">' + p.j + '</div></div>';
+  body.innerHTML = STRUKTUR_ROWS.map(row => '<div class="st-row">' + row.map(card).join('') + '</div>').join('');
+  const cards = body.querySelectorAll('.st-card');
+  cards.forEach((c, i) => c.style.animationDelay = (i % 4) * 0.07 + 's');
+
+  // Bounce-in setiap kartu saat masuk viewport
+  const cardIO = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('st-vis'); cardIO.unobserve(en.target); } });
+  }, { threshold: 0.2 });
+
+  // Sembunyikan panel lagi setelah digulir keluar area panel
+  let stVisible = false;
+  const hideIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) stVisible = true;
+      else if (stVisible) { stVisible = false; sec.hidden = true; }
+    });
+  });
+
+  // Auto-fit: setiap nama guru + gelar wajib 1 baris (font mengecil seperlunya, minimum .68rem)
+  function fitNama() {
+    if (sec.hidden) return;
+    body.querySelectorAll('.st-nama').forEach(el => {
+      let size = 0.95, step = 0;
+      el.style.fontSize = size + 'rem';
+      while (el.scrollWidth > el.clientWidth && size > 0.68 && step < 16) {
+        size -= 0.04; el.style.fontSize = size + 'rem'; step++;
+      }
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNama);
+  window.addEventListener('resize', () => { clearTimeout(window.__stFit); window.__stFit = setTimeout(fitNama, 150); });
+
+  function revealStruktur() {
+    sec.hidden = false;
+    cards.forEach(c => { c.classList.remove('st-vis'); cardIO.observe(c); });
+    setTimeout(fitNama, 0);
+    hideIO.observe(sec);
+  }
+
+  document.querySelectorAll('a[href="#struktur"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    revealStruktur();
+    closeMenus();
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    setTimeout(() => goTo('struktur'), 50);
+  }));
+  if (location.hash === '#struktur') revealStruktur();
+})();
+
+/* Revisi: jeda SEMUA video saat pindah tab; lanjut otomatis saat kembali ke halaman */
+(() => {
+  let resumable = [];
+  document.addEventListener('visibilitychange', () => {
+    const vids = document.querySelectorAll('video');
+    if (document.hidden) {
+      resumable = [...vids].filter(v => !v.paused && !v.ended);
+      vids.forEach(v => v.pause());
+    } else {
+      resumable.forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+      resumable = [];
+    }
+  });
+})();

@@ -1,2 +1,5 @@
 .vercel
 .env*
+
+# Local review helper - never deploy
+preview-revisi.html
